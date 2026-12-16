@@ -1,0 +1,32 @@
+.dark,.check{background:#0c0c0c;color:#f5f5f1}
+.nav,.stage,.brief{max-width:1660px;margin:auto;padding-inline:5%}
+.nav{display:flex;gap:clamp(18px,3vw,52px)}
+.nav a{padding:22px 0;font-size:clamp(13px,1.2vw,17px);color:#c6c8ca;border-bottom:2px solid transparent}
+.nav a:hover,.nav a[aria-current]{color:#d0fa64;border-color:currentColor}
+.stage{display:grid;grid-template-columns:44% 56%;align-items:center;position:relative;isolation:isolate;overflow:hidden}
+.copy{padding:clamp(72px,8vw,132px) 0}
+.copy small,.visual span,.brief small,.check small{font:12px/1.4 var(--font-mono),monospace;text-transform:uppercase;letter-spacing:.07em}
+.copy small,.check small{color:#d0fa64}
+.copy h1,.check h2,.brief h2{font-size:clamp(54px,6.45vw,112px);letter-spacing:-.065em;font-weight:500;line-height:1.04;margin:30px 0}
+.copy p,.check p{font-size:clamp(17px,1.4vw,22px);line-height:1.55;max-width:23em;color:#c9ccce;margin-bottom:36px}
+.visual{position:absolute;right:0;top:0;width:64%;height:100%;z-index:-1}
+.visual img{object-fit:cover;object-position:80% center}
+.visual:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0c0c0c,transparent 48%),linear-gradient(#0c0c0c,transparent 18%,transparent 76%,#0c0c0c)}
+.visual span{position:absolute;bottom:22px;right:8%;z-index:1;color:#ddd;font-size:10px}
+.brief{display:grid;grid-template-columns:44% 56%;padding-block:clamp(60px,7vw,122px) 30px}
+.brief h2,.check h2{font-size:clamp(40px,4.7vw,80px);margin:0 0 30px}
+.brief a{text-decoration:underline;text-underline-offset:6px}
+.brief dl{margin:0}
+.brief dl>div{border-top:1px solid #14181940;padding:23px 0}
+.brief dt{display:flex;gap:24px;align-items:center;font-size:clamp(23px,2vw,34px);font-weight:600;letter-spacing:-.04em}
+.brief dd{margin:10px 0 0 40px;color:#495153;line-height:1.55;max-width:34em}
+.check{padding:6% max(5%,calc((100% - 1494px)/2))}
+.check h2{margin-top:24px}.check p{max-width:40em}
+@media(max-width:780px){
+.stage,.brief{display:flex;flex-direction:column;align-items:stretch;padding-inline:6%}
+.copy{padding:32px 0 0}.copy h1{font-size:clamp(42px,11.8vw,70px);margin:18px 0}
+.copy p{font-size:16px;margin-bottom:24px}.copy button{width:254px}
+.visual{position:relative;order:2;aspect-ratio:1.55;width:112%;height:auto;margin:0 -6%}
+.visual:after{background:linear-gradient(#0c0c0c,transparent 28%,transparent 70%,#0c0c0c)}
+.brief dl{margin-top:38px}.check{padding:60px 6%}.nav{padding-inline:6%}
+}

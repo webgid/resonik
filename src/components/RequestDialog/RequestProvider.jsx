@@ -7,7 +7,7 @@ const RequestContext = createContext(null);
 export function useRequest() {
   return useContext(RequestContext);
 }
-const initialValues = { name: '', phone: '380', comment: '', consent: false };
+const initialValues = { name: '', phone: '380', comment: '', service: '', quantity: '', consent: false };
 export default function RequestProvider({ children }) {
   const dialog = useRef(null);
   const previousFocus = useRef(null);
@@ -19,6 +19,8 @@ export default function RequestProvider({ children }) {
   function openRequest(nextConfiguration = null) {
     previousFocus.current = document.activeElement;
     setConfiguration(nextConfiguration);
+    setValues({...initialValues,service:nextConfiguration?.service || ''});
+    dialog.current.scrollTop=0;
     setPreview(false);
     setErrors({});
     dialog.current.showModal();
@@ -46,6 +48,17 @@ export default function RequestProvider({ children }) {
       [name]: type === 'checkbox' ? checked : name === 'phone' ? normalizePhone(value) : value,
     }));
   }
+  function saveRequest(){
+    const lines = ['RESONIK · Запит на виготовлення',product?.name || values.service || 'Потрібна консультація',details,
+      values.quantity && 'Кількість: '+values.quantity+' шт.',values.comment,values.name,'+'+values.phone];
+    const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.filter(Boolean).join('\n')],{type:'text/plain;charset=utf-8'}));
+    const a=document.createElement('a');
+    a.href=url;
+    a.download='RESONIK-request.txt';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  useEffect(()=>{ if(dialog.current?.open) dialog.current.scrollTop=0 },[preview]);
   function submit(event) {
     event.preventDefault();
     const nextErrors = validateRequest(values);
@@ -78,7 +91,7 @@ export default function RequestProvider({ children }) {
           <button type="button" className={styles.close} aria-label="Закрити форму" onClick={close}>
             ×
           </button>
-          <p className="eyebrow">RESONIK / ОБГОВОРИМО ВАШ ЗАДУМ</p>
+          <p className="eyebrow">RESONIK　/　{preview ? "02" : "01"}　З 02</p>
           <h2 id={titleId}>
             Запит на виготовлення
           </h2>
@@ -89,13 +102,15 @@ export default function RequestProvider({ children }) {
             </div>
           )}
           <p className={styles.local}>
-            Демонстраційна форма. Дані залишаться у вашому браузері.
+            Запит можна завантажити як TXT. Форма не надсилає дані до майстерні.
           </p>
           {preview ? (
             <div role="status" className={styles.preview}>
-              <h3>Запит підготовлено для перегляду</h3>
-              <p>Це попередній перегляд. Заявку не відправлено.</p>
+              <h3>Перевірте деталі</h3>
+              
               <dl>
+                {!product && <><dt>Напрям</dt><dd>{values.service || 'Потрібна консультація'}</dd></>}
+                {values.quantity && <><dt>Кількість</dt><dd>{values.quantity} шт.</dd></>}
                 <dt>Ім’я</dt>
                 <dd>{values.name}</dd>
                 <dt>Телефон</dt>
@@ -107,12 +122,23 @@ export default function RequestProvider({ children }) {
                   </>
                 )}
               </dl>
+              <button type="button" className={styles.submit} onClick={saveRequest}>Завантажити TXT ↓</button>
               <button type="button" onClick={() => setPreview(false)}>
                 Повернутися до форми
               </button>
             </div>
           ) : (
             <form onSubmit={submit} noValidate>
+              {!product && <label>Напрям
+                <select name="service" value={values.service} onChange={update}>
+                  <option value="">Потрібна консультація</option>
+                  <option>Токарна обробка</option><option>Зварювання</option>
+                </select>
+              </label>}
+              <label>Кількість, шт.
+                <input inputMode="numeric" name="quantity" placeholder="Уточню пізніше" value={values.quantity}
+                  onChange={e=>setValues(v=>({...v,quantity:e.target.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,7)}))}/>
+              </label>
               <label>
                 Ваше ім’я
                 <input
@@ -150,19 +176,19 @@ export default function RequestProvider({ children }) {
                 {errors.phone || 'До 12 цифр. Наприклад, +380501234567.'}
               </p>
               <label>
-                Розкажіть про вашу задачу
+                Що потрібно виготовити?
                 <textarea
                   name="comment"
                   value={values.comment}
                   onChange={update}
                   maxLength={1500}
                   rows={3}
-                  placeholder="Деталь, матеріал, розміри, кількість…"
+                  placeholder={product ? "Авто, рік, комплектація…" : values.service==="Зварювання" ? "Габарити рами, профіль, навантаження…" : "Деталь, діаметри, довжина, матеріал…"}
                 />
               </label>
               <label className={styles.consent}>
                 <input name="consent" type="checkbox" checked={values.consent} onChange={update} />
-                <span>Погоджуюся на обробку наданих даних для відповіді на мій запит.</span>
+                <span>Погоджуюся на обробку даних у браузері для створення запиту.</span>
               </label>
               {errors.consent && <p className={styles.error}>{errors.consent}</p>}
               <button type="submit" className={styles.submit}>

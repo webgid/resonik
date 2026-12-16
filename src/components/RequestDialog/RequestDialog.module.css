@@ -140,3 +140,12 @@
     font-size: 34px;
   }
 }
+
+.dialog{width:542px}
+.content select{width:100%;color:inherit;border:1px solid #14181950;padding:13px;background:transparent;font-size:16px}
+.content label:not(.consent){font-weight:600}
+.content textarea,.content input,.content select{font-weight:400}
+.content .local{padding:0;font-size:14px;color:#51585b;background:none}
+.preview button:last-child{background:transparent;color:inherit;padding-left:0;text-decoration:underline;text-underline-offset:4px}
+.preview dd{white-space:pre-wrap}
+.submit span{color:#d0fa64}

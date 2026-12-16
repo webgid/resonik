@@ -1,3 +1,3 @@
-import { Services, Quality } from '../precision';
-export const metadata = {title:'Виробництво та контроль якості',description:'Токарна обробка та зварювання на замовлення. Як узгодити розміри, допуски й перевірку деталей.'};
-export default function Production(){return <><Services full/><Quality/></>}
+import Process from './Process';
+export const metadata = {title:'Токарна обробка на замовлення',description:'Вали, втулки й фланці за кресленням або зразком. Як підготувати запит на токарну обробку.'};
+export default function Production(){return <Process/>}

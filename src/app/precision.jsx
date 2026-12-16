@@ -56,7 +56,7 @@ const services=[
 export function Services({full=false}){
  const Title=full?'h1':'h2';
  return <section className={s.services}><div className={s.tag}>Виробництво</div><Title>Робота з металом</Title>
- {services.map(([label,body],i)=><Link key={label} href={i===2?'/catalog':full?'/how-to-order':'/production#process-'+i} id={'process-'+i}>
+ {services.map(([label,body],i)=><Link key={label} href={i===2?'/catalog':i===1?'/production/welding':'/production'} id={'process-'+i}>
  <small>0{i+1}</small><strong>{label}</strong><span>{body}</span><b aria-hidden="true">→</b></Link>)}
  </section>
 }
