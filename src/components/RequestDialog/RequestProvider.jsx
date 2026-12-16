@@ -80,8 +80,7 @@ export default function RequestProvider({ children }) {
           </button>
           <p className="eyebrow">RESONIK / ОБГОВОРИМО ВАШ ЗАДУМ</p>
           <h2 id={titleId}>
-            Із задуму —<br />
-            до деталей.
+            Запит на виготовлення
           </h2>
           {product && (
             <div className={styles.summary}>
@@ -90,7 +89,7 @@ export default function RequestProvider({ children }) {
             </div>
           )}
           <p className={styles.local}>
-            Локальний перегляд: дані не надсилаються і не зберігаються на сервері.
+            Демонстраційна форма. Дані залишаться у вашому браузері.
           </p>
           {preview ? (
             <div role="status" className={styles.preview}>
@@ -158,7 +157,7 @@ export default function RequestProvider({ children }) {
                   onChange={update}
                   maxLength={1500}
                   rows={3}
-                  placeholder="Автомобіль, рік, потрібна комплектація…"
+                  placeholder="Деталь, матеріал, розміри, кількість…"
                 />
               </label>
               <label className={styles.consent}>

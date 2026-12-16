@@ -11,9 +11,7 @@ export default function CatalogPage() {
       <div className={styles.heading}>
         <p className="eyebrow">RESONIK / КАТАЛОГ</p>
         <h1>
-          Ваше авто.
-          <br />
-          Ваш характер.
+          Бампери на замовлення
         </h1>
         <p>
           Два вироби — передній і задній бампер. Оберіть модель авто, матеріал та колір. Кожну

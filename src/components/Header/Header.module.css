@@ -151,3 +151,11 @@
   text-decoration: underline;
   text-underline-offset: 8px;
 }
+
+.header{background:#0c0c0c;color:white;border-bottom:1px solid #ffffff24}
+.inner{max-width:1800px;padding-inline:5%}
+.inner>a,.menuHeader>a{padding:0;background:none}
+.inner>.burger img{filter:brightness(0) invert(1)}
+.menuHeader{background:#0c0c0c}
+.menuLink{display:block;padding:18px 0;border-bottom:1px solid #1112}
+@media(max-width:767px){.header{height:68px}.inner{padding-inline:6%}}

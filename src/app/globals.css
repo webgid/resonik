@@ -13,8 +13,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 :root {
-  --milk: #f3f1e8;
-  --green: #1f3539;
+  --milk: #f5f5f1;
+  --green: #141819;
   --ink: #090e10;
 }
 a {
@@ -131,7 +131,7 @@ button {
 }
 
 @media (max-width: 767px) {
-  body {
+  body:has(nav[aria-label="Швидкий вибір бампера"]) {
     padding-bottom: calc(73px + env(safe-area-inset-bottom, 0px));
   }
 }

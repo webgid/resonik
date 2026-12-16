@@ -17,10 +17,10 @@ const mono = localFont({
   display: 'swap',
 });
 export const metadata = {
-  metadataBase: new URL('https://resonik.com'),
-  title: { default: 'RESONIK — із задуму в метал', template: '%s | RESONIK' },
+  metadataBase: new URL('https://resonik.vercel.app'),
+  title: { default: 'RESONIK — металообробка на замовлення', template: '%s | RESONIK' },
   description:
-    'Передні та задні металеві бампери на замовлення. Сталь або нержавійка 3 мм. Конструкція під ваш автомобіль.',
+    'Токарна обробка та зварювання за кресленням або зразком. Узгодження матеріалу, допусків і контрольних розмірів.',
 };
 export default function RootLayout({ children }) {
   return (

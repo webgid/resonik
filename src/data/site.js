@@ -1,6 +1,6 @@
 export const navigation = [
-  { href: '/catalog', label: 'Каталог' },
   { href: '/production', label: 'Виробництво' },
+  { href: '/catalog', label: 'Каталог' },
   { href: '/how-to-order', label: 'Як замовити' },
 ];
 export const orderSteps = [

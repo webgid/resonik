@@ -8,6 +8,7 @@ import styles from './MobileProductPicker.module.css';
 export default function MobileProductPicker() {
   const pathname = usePathname();
 
+  if (!pathname.startsWith('/catalog')) return null;
   return (
     <nav className={styles.bar} aria-label="Швидкий вибір бампера">
       <div className={styles.options}>

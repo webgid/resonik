@@ -5,9 +5,7 @@ import { usePathname } from 'next/navigation';
 import Brand from '../Brand/Brand';
 import Button from '../Button/Button';
 import { useRequest } from '../RequestDialog/RequestProvider';
-import ProductMedia from '../ProductMedia/ProductMedia';
 import { navigation } from '@/data/site';
-import data from '@/data/products.json';
 import styles from './Header.module.css';
 export default function Header() {
   const menu = useRef(null);
@@ -51,7 +49,7 @@ export default function Header() {
             ))}
           </nav>
           <div className={styles.desktop}>
-            <Button>Обговорити ідею</Button>
+            <Button light>Обговорити проєкт</Button>
           </div>
           <button
             ref={trigger}
@@ -78,23 +76,7 @@ export default function Header() {
         </div>
         <div className={styles.menuBody}>
           <nav aria-label="Мобільна навігація">
-            <Link
-              href="/catalog"
-              aria-current={pathname === '/catalog' ? 'page' : undefined}
-              onClick={close}
-              className={styles.catalog}
-            >
-              Каталог
-            </Link>
-            <div className={styles.tiles}>
-              {data.products.map((product) => (
-                <Link href={`/catalog/${product.slug}`} key={product.id} onClick={close}>
-                  <ProductMedia product={product} />
-                  <span>{product.name}</span>
-                </Link>
-              ))}
-            </div>
-            {navigation.slice(1).map((item) => (
+            {navigation.map((item) => (
               <Link
                 className={styles.menuLink}
                 key={item.href}
@@ -113,10 +95,10 @@ export default function Header() {
                 openRequest();
               }}
             >
-              Обговорити ідею
+              Обговорити проєкт
             </Button>
-            <p>Ваш задум. Наша робота з металом.</p>
-            <span className="eyebrow">RESONIK / ІЗ ЗАДУМУ — В МЕТАЛ</span>
+            <p>Почніть із креслення, ескізу або зразка.</p>
+            <span className="eyebrow">RESONIK / МЕТАЛООБРОБКА</span>
           </div>
         </div>
       </dialog>

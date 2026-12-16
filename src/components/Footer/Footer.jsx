@@ -8,27 +8,24 @@ export default function Footer() {
       <div className="container">
         <div className={styles.top}>
           <h2>
-            Метал — наша стихія.
-            <br />
-            Точність — наш характер.
+            Є креслення<br />або зразок?
           </h2>
           <div>
             <p>
-              Любимо метал за силу й можливості. Точимо, зварюємо та надаємо форму вашим ідеям — з
-              увагою до кожної деталі.
+              Вкажіть матеріал, кількість і розміри, які важливо витримати. Якщо чогось бракує, уточнимо разом.
             </p>
-            <Button light>Обговорити ідею</Button>
+            <Button light>Підготувати запит</Button>
           </div>
         </div>
         <div className={styles.bottom}>
           <Brand footer />
           <nav aria-label="Навігація у футері">
             <Link href="/catalog">Каталог</Link>
-            <Link href="/production">Наш підхід</Link>
+            <Link href="/production">Виробництво</Link>
             <Link href="/how-to-order">Як замовити</Link>
           </nav>
         </div>
-        <p className={styles.signature}>RESONIK · Із задуму — в метал.</p>
+        <p className={styles.signature}>RESONIK · Металообробка на замовлення</p>
       </div>
     </footer>
   );

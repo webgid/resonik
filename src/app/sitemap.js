@@ -6,5 +6,5 @@ export default function sitemap() {
     '/production',
     '/how-to-order',
     ...data.products.map((product) => `/catalog/${product.slug}`),
-  ].map((path) => ({ url: `https://resonik.com${path}` }));
+  ].map((path) => ({ url: `https://resonik.vercel.app${path}` }));
 }
